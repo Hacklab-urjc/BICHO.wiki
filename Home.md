@@ -31,7 +31,7 @@ BICHO es de **8 bits**
 *  ST	RN, (RM)		#(incluye SW, PC y SP, no hace CALL)
 * #->	PUSH	RN --- sería -> ST RN, (R13); LD 1, R0; ADD R0 R13
 * #-> CALL RN--- sería -> ST R12, (R13); LD 1, R0; ADD R0 R13; LD 0x0, RN; ADD 0, RM;
-* # --> se puede reescribir PUSH R12; MOV RN, R12; --> PUSH R12; BR RN
+* #--> se puede reescribir PUSH R12; MOV RN, R12; --> PUSH R12; BR RN
 * #->	POP RN ---sería -> LD (R13), RN; LD 0xff, R0; ADD R0 R13
 
 ### Aritméticas

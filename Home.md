@@ -45,11 +45,11 @@ BICHO es de **8 bits**
 * SHL SHR y MUL son bucles de ADD (hay que programarlos para asegurarse)
 
 ### Lógicas
-# AND RN, RM		# RN & RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0
-# OR	RN, RM		# RN | RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0
-# XOR	RN, RM		# RN ^ RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0
-#-> EQ RN, RM N ---sería -> XOR RN, RM	y Z dice si son iguales
-#-> NOT RN ---sería -> LD 0xff, R0; XOR R0, RN	y Z dice si el resultado es 0
+* AND RN, RM		# RN & RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0
+* OR	RN, RM		# RN | RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0
+* XOR	RN, RM		# RN ^ RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0
+*-> EQ RN, RM N ---sería -> XOR RN, RM	y Z dice si son iguales
+*-> NOT RN ---sería -> LD 0xff, R0; XOR R0, RN	y Z dice si el resultado es 0
 
 ## Mapa de memoria
 

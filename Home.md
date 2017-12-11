@@ -67,13 +67,13 @@ En memoria van en big endian:
 [1] YYYYPPPP  -> operandos
 
 * Los 4 bits menores del primer byte son las descripción de la instrucción (los X) BBBBXXXXYYYYPPPP
-  los B se dejan para futuras extensiones
+  los B se dejan para futuras extensiones, de momento se ignoran
 * Los 8 bits menores son registros/operandos (los Y y P) BBBBXXXXYYYYPPPP
 * Las instrucciones 00XX Son de generales BBBB00XXYYYYPPPP
 * Las instrucciones 01XX Son de memoria BBBB01XXYYYYPPPP
 * Las instrucciones 10XX Son aritméticas BBBB10XXYYYYPPPP
 * Las instrucciones 11XX Son lógicas BBBB11XXYYYYPPPP
-### Operadores
+### Operandos (hay una pareja por instrucción en el segundo byte, los Y y los P)
   * 0YYY Registros normales
   * 0000 R0
   * 0001 R1
@@ -82,6 +82,7 @@ En memoria van en big endian:
   * 1001 SW
   * 1010 PC
   * 1011 SP
+  * 11YY Inmediatos
   * 1110 IMM
   * 1111 no operand
 
@@ -91,8 +92,8 @@ Cuando el operador es inmediato (LD, se lee la siguiente palabra de la memoria).
 
 * NOP		0000YYYY
 * IO		0001YYYY
-* HALT	0010YYYY
-* WAIT	0001YYYY
+* HALT	        0010YYYY
+* WAIT	        0001YYYY
 
 * LD		0100YYYY
 * ST		0101YYYY

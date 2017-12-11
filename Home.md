@@ -42,7 +42,7 @@ BICHO es de **8 bits**
 * LESS RN, RM		# RN < RM		
   * Z= 0 si RN >= RM, en compl a 2, así que A= XYYYYYYY, B = RBBBBBBB, 
     * A >= B Si X = 0 y R =0 -> Si YYYYYYY >= BBBBBBB Z = 0 Si X = 1 y R =1 -> Si YYYYYYY <= BBBBBBB Z= 0  Si X = 0 y R =1 -> Z = 0 Si X = 1 y R =0 -> Z = 1
-* SHL SHR y MUL son bucles de ADD (hay que programarlos para asegurarse)
+* #--> SHL SHR y MUL son bucles de ADD (hay que programarlos para asegurarse)
 
 ### Lógicas
 * AND RN, RM		# RN & RM ->RM 	bit a bit (incluye PC y SP), pone Z si RM es 0

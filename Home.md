@@ -6,12 +6,12 @@ BICHO es de **8 bits**
 
 * R0, R1, R2 : De propósito general, el valor de retorno en R0, como hay pocos registros seguramente haya que guardarlo en la pila
 
-* SW (R11)
+* SW (R9)
   * Status XXXXXXVZ
     * bit 0 es Z (ult. op es cero) 
     * bit 1 es V (overflow)
-* PC (R12)
-* SP (R13)
+* PC (R10)
+* SP (R11)
 
 ## Instrucciones
 
@@ -27,12 +27,12 @@ BICHO es de **8 bits**
 *  LD	(RN), RM	#(incluye SW, PC y SP, no hace falta BR)
 *  LD	imm, RM
 *  MOV RN, RM ---sería -> LD 0x0, RM; ADD RN, RM 
-* #-> BR RN sería MOV RN, R12
+* #-> BR RN sería MOV RN, R10
 *  ST	RN, (RM)		#(incluye SW, PC y SP, no hace CALL)
-* #->	PUSH	RN --- sería -> ST RN, (R13); LD 1, R0; ADD R0 R13
-* #-> CALL RN--- sería -> ST R12, (R13); LD 1, R0; ADD R0 R13; LD 0x0, RN; ADD 0, RM;
-* #--> se puede reescribir PUSH R12; MOV RN, R12; --> PUSH R12; BR RN
-* #->	POP RN ---sería -> LD (R13), RN; LD 0xff, R0; ADD R0 R13
+* #->	PUSH	RN --- sería -> ST RN, (R11); LD 1, R0; ADD R0 R11
+* #-> CALL RN--- sería -> ST R10, (R11); LD 1, R0; ADD R0 R11; LD 0x0, RN; ADD RN, R10;
+* #--> se puede reescribir PUSH R10; MOV RN, R10; --> PUSH R10; BR RN
+* #->	POP RN ---sería -> LD (R11), RN; LD 0xff, R0; ADD R0 R11
 
 ### Aritméticas
 * ADD RN, RM		# RN+RM -> RM	(incluye PC y SP), 
@@ -82,9 +82,9 @@ En memoria van en big endian:
     * 0001 R1
     * 0010 R2
   * 1YYY ---- Registros especiales e inmediatos
-    * 1001 SW
-    * 1010 PC
-    * 1011 SP
+    * 1001 SW -> R9
+    * 1010 PC -> R10
+    * 1011 SP -> R11
   * 11YY ---- Inmediatos y direc. especial
     * 1100 Indirecto
     * 1110 IMM

@@ -64,7 +64,7 @@ pase algo, por ejemplo se pare la máquina y se quede el led parpadeando o algo 
 ## Codificación de instrucciones.
 
 El ancho es fijo, pero puede contener un inmediato que es del mismo ancho que la instrucción.
-Las instrucciones son de 16 bits.
+Las instrucciones son de 16 bits, BBBBXXXXYYYYPPPP.
 En memoria van en big endian:
 * [0] BBBBXXXX  -> opcode
 * [1] YYYYPPPP  -> operandos

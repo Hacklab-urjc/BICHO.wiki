@@ -61,25 +61,29 @@ pase algo, por ejemplo se pare la máquina y se quede el led parpadeando o algo 
 ## Codificación de instrucciones.
 
 El ancho es fijo, pero puede contener un inmediato que es del mismo ancho que la instrucción.
+Las instrucciones son de 16 bits.
+En memoria van en big endian:
+[0] BBBBXXXX  -> opcode
+[1] YYYYPPPP  -> operandos
 
-* Los 4 bits menores son registros/operandos (los Y) XXXXYYYY
-* Los 4 bits mayores son las descripción de la instrucción (los X) XXXXYYYY
-* Las instrucciones 00XXYYYY Son de generales
-* Las instrucciones 01XXYYYY Son de memoria
-* Las instrucciones 10XXYYYY Son aritméticas
-* Las instrucciones 11XXYYYY Son lógicas
-	
+* Los 4 bits menores del primer byte son las descripción de la instrucción (los X) BBBBXXXXYYYYPPPP
+  los B se dejan para futuras extensiones
+* Los 8 bits menores son registros/operandos (los Y y P) BBBBXXXXYYYYPPPP
+* Las instrucciones 00XX Son de generales BBBB00XXYYYYPPPP
+* Las instrucciones 01XX Son de memoria BBBB01XXYYYYPPPP
+* Las instrucciones 10XX Son aritméticas BBBB10XXYYYYPPPP
+* Las instrucciones 11XX Son lógicas BBBB11XXYYYYPPPP
 ### Operadores
-  * XXXX0YYY Registros normales
-  * XXXX0000 R0
-  * XXXX0001 R1
-  * XXXX0010 R2
-  * XXXX110Y Registros especiales
-  * XXXX1011 SW
-  * XXXX1100 PC
-  * XXXX1101 SP
-  * XXXX1110 IMM
-  * XXXX1111 no operand
+  * 0YYY Registros normales
+  * 0000 R0
+  * 0001 R1
+  * 0010 R2
+  * 1YYY Registros especiales e inmediatos
+  * 1001 SW
+  * 1010 PC
+  * 1011 SP
+  * 1110 IMM
+  * 1111 no operand
 
 Cuando el operador es inmediato (LD, se lee la siguiente palabra de la memoria).
 

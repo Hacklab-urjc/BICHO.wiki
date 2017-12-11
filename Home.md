@@ -40,8 +40,7 @@ BICHO es de **8 bits**
   * pone V si el resultado es mayor que 01111111 (127)
   * o menor que 10000000 (-128)
 * LESS RN, RM		# RN < RM		
-  * Z= 0 si RN >= RM, en compl a 2, así que A= XYYYYYYY, B = RBBBBBBB, 
-    * A >= B 
+  * Z= 0 si RN >= RM, en compl a 2, así que A= XYYYYYYY, B = RBBBBBBB, A >= B que es: 
       * Si X = 0 y R =0  -> Si YYYYYYY >= BBBBBBB Z = 0
       * Si X = 1 y R =1  -> Si YYYYYYY <= BBBBBBB Z = 0 
       * Si X = 0 y R =1 -> Z = 0

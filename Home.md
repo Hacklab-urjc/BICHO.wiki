@@ -82,7 +82,8 @@ En memoria van en big endian:
     * 1001 SW
     * 1010 PC
     * 1011 SP
-  * 11YY ---- Inmediatos
+  * 11YY ---- Inmediatos y direc. especial
+    * 1100 Indirecto
     * 1110 IMM
     * 1111 no operand
 

@@ -63,8 +63,8 @@ pase algo, por ejemplo se pare la máquina y se quede el led parpadeando o algo 
 El ancho es fijo, pero puede contener un inmediato que es del mismo ancho que la instrucción.
 Las instrucciones son de 16 bits.
 En memoria van en big endian:
-[0] BBBBXXXX  -> opcode
-[1] YYYYPPPP  -> operandos
+* [0] BBBBXXXX  -> opcode
+* [1] YYYYPPPP  -> operandos
 
 * Los 4 bits menores del primer byte son las descripción de la instrucción (los X) BBBBXXXXYYYYPPPP
   los B se dejan para futuras extensiones, de momento se ignoran

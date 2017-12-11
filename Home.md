@@ -24,15 +24,15 @@ BICHO es de **8 bits**
 	
 ### Memoria/control de flujo
 
-*  LD	(RN), RM	#(incluye SW, PC y SP, no hace falta BR)
-*  LD	imm, RM
-*  MOV RN, RM ---sería -> LD 0x0, RM; ADD RN, RM 
-* #-> BR RN sería MOV RN, R10
-*  ST	RN, (RM)		#(incluye SW, PC y SP, no hace CALL)
-* #->	PUSH	RN --- sería -> ST RN, (R11); LD 1, R0; ADD R0 R11
-* #-> CALL RN--- sería -> ST R10, (R11); LD 1, R0; ADD R0 R11; LD 0x0, RN; ADD RN, R10;
-* #--> se puede reescribir PUSH R10; MOV RN, R10; --> PUSH R10; BR RN
-* #->	POP RN ---sería -> LD (R11), RN; LD 0xff, R0; ADD R0 R11
+* LD	(RN), RM	#(incluye SW, PC y SP, no hace falta BR)
+* LD	imm, RM
+* MOV RN, RM ---sería -> LD 0x0, RM; ADD RN, RM 
+* #-> BR RN ---sería-> MOV RN, R10
+* ST	RN, (RM)		#(incluye SW, PC y SP, no hace CALL)
+* #-> PUSH RN ---sería-> ST RN, (R11); LD 1, R0; ADD R0 R11
+* #-> CALL RN ---sería-> ST R10, (R11); LD 1, R0; ADD R0 R11; LD 0x0, RN; ADD RN, R10;
+*                     #-> se puede reescribir PUSH R10; MOV RN, R10; --> PUSH R10; BR RN
+* #-> POP RN ---sería-> LD (R11), RN; LD 0xff, R0; ADD R0 R11
 
 ### Aritméticas
 * ADD RN, RM		# RN+RM -> RM	(incluye PC y SP), 

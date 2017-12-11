@@ -74,17 +74,17 @@ En memoria van en big endian:
 * Las instrucciones 10XX Son aritméticas BBBB10XXYYYYPPPP
 * Las instrucciones 11XX Son lógicas BBBB11XXYYYYPPPP
 ### Operandos (hay una pareja por instrucción en el segundo byte, los Y y los P)
-  * 0YYY Registros normales
-  * 0000 R0
-  * 0001 R1
-  * 0010 R2
-  * 1YYY Registros especiales e inmediatos
-  * 1001 SW
-  * 1010 PC
-  * 1011 SP
-  * 11YY Inmediatos
-  * 1110 IMM
-  * 1111 no operand
+  * 0YYY ---- Registros normales
+  ** 0000 R0
+  ** 0001 R1
+  ** 0010 R2
+  * 1YYY ---- Registros especiales e inmediatos
+  ** 1001 SW
+  ** 1010 PC
+  ** 1011 SP
+  * 11YY ---- Inmediatos
+  ** 1110 IMM
+  ** 1111 no operand
 
 Cuando el operador es inmediato (LD, se lee la siguiente palabra de la memoria).
 

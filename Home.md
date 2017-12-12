@@ -28,6 +28,7 @@ BICHO es de **8 bits**
 * LD	imm, RM
 * MOV RN, RM ---sería -> LD 0x0, RM; ADD RN, RM #(incluye SW, PC y SP), el PC que se lee es el de la siguiente instr.
 * #-> BR RN ---sería-> MOV RN, R10
+* #-> BR PC+N  ---sería-> ADD N, R10
 * ST	RN, (RM)		#(incluye SW, PC y SP, no hace CALL)
 * #-> PUSH RN ---sería-> ST RN, (R11); LD 1, R0; ADD R0 R11
 * #-> CALL RN ---sería-> MOV R10, R0; LD 5, R1; ADD R1, R0; ST R0, (R11); LD 1, R0; ADD R0 R11; LD 0x0, RN; ADD RN, R10;

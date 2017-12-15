@@ -95,17 +95,17 @@ Cuando el operador es inmediato (LD, se lee la siguiente palabra de la memoria).
 
 ### Instrucciones:
 
-* NOP		0000YYYY
-* IO		0001YYYY
-* HALT	        0010YYYY
-* WAIT	        0001YYYY
+* NOP		BBBB0000
+* IO		BBBB0001
+* HALT	        BBBB0010
+* WAIT	        BBBB0001
 
-* LD		0100YYYY
-* ST		0101YYYY
+* LD		BBBB0100
+* ST		BBBB0101
 	
-* ADD		1000YYYY 
-* LESS		1001YYYY 
+* ADD		BBBB1000
+* LESS		BBBB1001
 	
-* AND		1100YYYY 
-* OR		1101YYYY 
-* XOR		1110YYYY 
+* AND		BBBB1100
+* OR		BBBB1101
+* XOR		BBBB1110

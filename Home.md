@@ -98,7 +98,7 @@ Cuando el operador es inmediato (LD, se lee la siguiente palabra de la memoria).
 * NOP		BBBB0000
 * IO		BBBB0001
 * HALT	        BBBB0010
-* WAIT	        BBBB0001
+* WAIT	        BBBB0011
 
 * LD		BBBB0100
 * ST		BBBB0101
